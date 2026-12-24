@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=一二三四五六七八九萬東南西北中發梅蘭菊竹春夏秋冬">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f7f7f7,#121413);--card:light-dark(#fff,#1d201f);--line:light-dark(#e6e6e6,#323735);--ink:light-dark(#222,#f1f1ef);--sub:light-dark(#5f5f5f,#b1b5b2);--red:light-dark(#c2302a,#ff8a7f);--fill:#c2302a;--go:#1b7a4b;--blue:light-dark(#1f56b0,#9cc0ff);--bsoft:light-dark(#e9f0fc,#1f2b40);--soft:light-dark(#fcedec,#3a2220);--track:light-dark(#ececec,#2a2e2c);--on:light-dark(#fff,#454b48);--felt:#17594a;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 16px rgba(0,0,0,.05)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f7,#121413);--card:light-dark(#fff,#1d201f);--line:light-dark(#e6e6e6,#323735);--ink:light-dark(#222,#f1f1ef);--sub:light-dark(#5f5f5f,#b1b5b2);--red:light-dark(#c2302a,#ff8a7f);--fill:#c2302a;--go:#1b7a4b;--edit:#1f56b0;--pos:light-dark(#1b7a4b,#6fd3a0);--blue:light-dark(#1f56b0,#9cc0ff);--bsoft:light-dark(#e9f0fc,#1f2b40);--soft:light-dark(#fcedec,#3a2220);--track:light-dark(#ececec,#2a2e2c);--on:light-dark(#fff,#454b48);--felt:#17594a;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 16px rgba(0,0,0,.05)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:104px;-webkit-tap-highlight-color:transparent}
@@ -142,26 +142,33 @@ dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));b
 .pay{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.pay th,.pay td{padding:7px 6px;text-align:right;border-top:1px solid var(--line)}.pay th{font-size:14px;color:var(--sub);border:0;vertical-align:bottom}.pay :first-child{text-align:left}.pay .cur{background:var(--soft);font-weight:700}
 </style>
 <style>
-.pl{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:620px){.pl{grid-template-columns:repeat(4,1fr)}}
-.pl>div{padding:4px 14px 10px;background:var(--bg);border-radius:12px}.pl input{width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;border-radius:0}.pl input::placeholder{color:var(--sub);opacity:1}
-.pl b{display:block;font-size:32px;line-height:1.2;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}.pl .lead b{color:var(--red)}
 .en .lab{margin-top:16px}.fl{display:flex;justify-content:space-between;align-items:end}.fl button{min-height:44px;font-weight:600;font-size:15px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 #form{padding-bottom:0}.ft{position:sticky;bottom:0;background:var(--card);display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:14px 0 calc(16px + env(safe-area-inset-bottom,0px));margin-top:4px}.ft p{grid-column:1/-1;min-height:48px;align-self:center}.ft .btn{margin:0;min-height:50px}
 #fab{position:fixed;z-index:4;right:max(16px,calc(50vw - 524px));bottom:calc(84px + env(safe-area-inset-bottom,0px));min-height:56px;padding:0 22px 0 16px;border-radius:999px;background:var(--go);color:#fff;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.3)}#fab svg{width:24px;height:24px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}#v0{padding-bottom:72px}@media(min-width:860px){#tgrid{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 #toast{position:fixed;z-index:6;left:50%;bottom:calc(156px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;border:1px solid #555;border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;width:max-content;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
 .num{display:flex;gap:8px}.num button{width:56px;min-height:56px;border-radius:12px;background:var(--track);font-size:26px;font-weight:600}.num input{flex:1;width:100%;min-height:56px;text-align:center;font:700 28px "Plus Jakarta Sans",system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;appearance:textfield;-moz-appearance:textfield}.num input::-webkit-inner-spin-button{display:none}
 .btn:disabled{background:var(--track);color:var(--sub);cursor:default}.btn.alt,.ghost{background:none;border:1px solid var(--line);color:inherit;min-height:46px;border-radius:12px;font-weight:600;padding:0 14px}
-.ghost.ed{color:var(--blue);background:var(--bsoft);border-color:var(--blue)}.ghost.del{color:var(--red);background:var(--soft);border-color:var(--red)}.ghost.sure{background:var(--fill);border-color:var(--fill);color:#fff}.log{list-style:none;padding:0;margin-top:10px}.log li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}.log p{overflow-wrap:anywhere}.log .ghost{font-size:14px}.log .d{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}.log .d small{display:block;font-size:13px}.log .on{background:var(--bsoft);margin-inline:-10px;padding-inline:10px;border-radius:12px}.log .bt{display:flex;gap:6px}.log .bt .ghost{padding:0 11px}.rd{background:var(--track);border-radius:12px;padding:12px;margin-top:16px}.rd h4{margin:0 0 6px;font-size:16px}.rd .d{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}.rd .d b{display:block;color:var(--ink);font-size:16px}.rd .d span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.log .d span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.log .d b{display:block;color:var(--ink);font-size:16px}
+.ghost.del{color:var(--red);background:var(--soft);border-color:var(--red)}.ghost.sure{background:var(--fill);border-color:var(--fill);color:#fff}
+.sh{display:flex;align-items:center;justify-content:space-between}.sh button{min-height:44px;font-weight:600;font-size:15px;color:var(--blue)}
+#v0 .tc{padding:8px 0 14px;overflow:clip}.tc .sh,.tc .hint,.tc .acts{padding-inline:16px}
+.tr{display:grid;grid-template-columns:52px repeat(4,minmax(0,1fr));align-items:center;padding:0 6px 0 14px;min-height:50px;font-variant-numeric:tabular-nums;text-align:center}.tr>:first-child{text-align:left}
+.tr b{font-size:16px;white-space:nowrap}.tr small{display:block;font-size:13px;color:var(--sub);line-height:1.2}.up{color:var(--pos)}.z{color:var(--sub);font-weight:500}
+.hd{position:sticky;top:0;z-index:1;background:var(--card);border-bottom:1px solid var(--line);padding-block:4px 8px;align-items:end}.hd button{width:100%;min-height:44px;display:grid;align-content:end;padding:0;font-weight:600;font-size:14px;letter-spacing:-.02em;line-height:1.2}@media(max-width:380px){.hd button{font-size:13px}}.hd i{font-style:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}.hd b{font-size:clamp(16px,4.8vw,24px);letter-spacing:-.03em;line-height:1.35}.hd.big b{font-size:14px}
+.rd{background:var(--track);min-height:40px}.rd span:first-child{font-weight:700;font-size:15px}.rd b{font-size:15px}
+.sw{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--card)}.sw.r{background:var(--edit)}.sw.l{background:var(--fill)}.sw>i{position:absolute;inset:0 auto 0 0;padding:0 18px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;visibility:hidden}.sw>i+i{inset:0 0 0 auto}.sw.r>i:first-child,.sw.l>i+i{visibility:visible}
+.sw .tr{position:relative;background:var(--card);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .2s}.sw .tr.drag{transition:none}.sw .tr button{min-height:50px;padding:0;text-align:left;font-weight:700;line-height:1.2}
+.hint{font-size:14px;color:var(--sub);padding-top:10px}
+#tset summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;justify-content:space-between;min-height:28px}#tset summary::-webkit-details-marker{display:none}#tset summary::after{content:"Change";color:var(--blue);font-weight:600;font-size:15px}#tset[open] summary::after{content:"Hide"}#tset summary p{order:1;width:100%;font-size:15px;color:var(--sub)}
+#nd input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;padding:0 14px}#nd .lab{margin-top:14px}
+#toast button{color:#9cc0ff;font-weight:700;margin-left:14px;min-height:32px;padding:0 4px}#toast.on{pointer-events:auto}.ft.ed{grid-template-columns:auto auto 1fr}
 .col{display:grid;gap:16px}.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
 <section id="score" hidden>
 <div class="seg" id="sv" role="group" aria-label="Score view" style="max-width:460px;margin-bottom:20px"></div>
 <div id="v0">
 <div class="two" id="tgrid">
- <div class="card"><h2>Score tracker</h2>
-  <p class="sub" style="margin:6px 0 14px">Tap a name to change it. Scores are saved on this device.</p>
-  <div class="pl" id="pl"></div>
-  <div id="log"></div><div class="acts" id="acts"></div>
+ <div class="card tc"><div class="sh"><h2 style="font-size:22px">Score tracker</h2><button id="ren">Edit names</button></div>
+  <div id="log"></div><p class="hint" id="hint">Swipe a hand right to edit or left to delete. Tapping it also opens the edit form.</p><div class="acts" id="acts"></div>
  </div>
 </div>
 <button id="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Record hand</button>
@@ -172,13 +179,13 @@ dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));b
 <div class="two sgrid" id="cgrid">
  <div class="tot" aria-live="polite" id="tot"></div>
  <div class="card sc" id="opts"></div>
- <div class="card" id="tset"><h3>Table settings</h3>
+ <details class="card" id="tset"><summary><h3>Table settings</h3><p id="tsum"></p></summary>
   <span class="lab" id="l4" style="margin-top:14px">Fewest faan needed to win</span><div class="seg" id="min" role="group" aria-labelledby="l4"></div>
   <span class="lab" id="l5" style="margin-top:14px">Most faan counted</span><div class="seg" id="cap" role="group" aria-labelledby="l5"></div>
   <span class="lab" id="l6" style="margin-top:14px">Payment scale</span><div class="seg" id="spice" role="group" aria-labelledby="l6"></div>
   <p class="sub" style="margin:10px 0 14px;font-size:15px">Half spicy grows more slowly after 4 faan, so it is gentler for a mixed group.</p>
   <table class="pay"><thead><tr><th>Faan</th><th>Won on a discard: discarder pays</th><th>Self-draw: each player pays</th></tr></thead><tbody id="pay"></tbody></table>
- </div>
+ </details>
 </div>
 </div>
 </section>
@@ -226,8 +233,9 @@ dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));b
   <div id="tdw"><span class="lab" id="l9">Who discarded it?</span><div class="opts" id="td" role="group" aria-labelledby="l9"></div></div>
   <div class="fl"><label class="lab" for="tf">Faan (say "fahn")</label><button id="help">Help me count</button></div>
   <div class="num"><button id="tm" aria-label="One less faan">&minus;</button><input id="tf" type="number" inputmode="numeric" min="0" max="99"><button id="tp" aria-label="One more faan">+</button></div></div>
- <div class="ft"><p id="res" aria-live="polite"></p><button class="btn alt" id="can">Cancel</button><button class="btn" id="rec">Record hand</button></div>
+ <div class="ft" id="ft"><p id="res" aria-live="polite"></p><button class="btn ghost del" id="delh" hidden>Delete</button><button class="btn alt" id="can">Cancel</button><button class="btn" id="rec">Record hand</button></div>
 </dialog>
+<dialog id="nd" aria-labelledby="nh"><h2 id="nh" tabindex="-1" style="font-size:24px;outline:0">Player names</h2><div id="ns"></div><p class="sub" style="font-size:15px;margin-top:12px">Names and scores are saved on this device.</p><button class="btn" id="nok">Done</button></dialog>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -307,7 +315,7 @@ function info(c){const s=c[0],k=c[1],n=+k;let zh,ro,p;
  if('fs'.includes(s)){const a=(s=='f'?FL:SE)[n-1];zh=a[1];ro=a[2];p=`A bonus tile. Lay it face up and draw a replacement. It scores 1 faan for ${WN[W[n-1]]}, whose number is ${n}. Artwork varies between sets, so go by the number. There is only 1 in the set.`}
  $('db').innerHTML=`<div class="dt" style="--w:84px">${T(c)}<div><h2 id="dn" style="font-size:25px">${name(c)}</h2><p><span class="zh" style="font-size:21px">${zh}</span> <br><span class="sub">Sounds like: ${ro}</span></p></div></div><p style="margin-top:16px">${p}</p>`;$('dlg').showModal()}
 $('all').onclick=e=>{const b=e.target.closest('button');if(b)info(b.dataset.c)};
-$('dc').onclick=()=>$('dlg').close();for(const d of[$('dlg'),$('form')])d.onclick=e=>{const b=d.getBoundingClientRect();if(e.target==d&&(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right))d.close()};
+$('dc').onclick=()=>$('dlg').close();for(const d of[$('dlg'),$('form'),$('nd')])d.onclick=e=>{const b=d.getBoundingClientRect();if(e.target==d&&(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right))d.close()};
 
 /* ---------- hands ---------- */
 const HANDS=[['Chicken hand','雞糊|guy woo','0','d234 c777 b567 b123 d99','Any four sets and a pair with no pattern. It only wins if your table has no minimum.',0],
@@ -366,6 +374,7 @@ function score(){
  const el=document.activeElement?.id;
  $('opts').innerHTML=(S.lim?'':row('Sets','shape',SH)+row('Suits','suit',SU)+row('Dragons','drag',DR)+row('Winds','on',WI,sw)+row('Extras','on',EX))+row('Limit hands','lim',LI,S.lim?'A limit hand has a fixed score, so nothing else is added.':'Rare hands with a fixed score. Pick one and the rest is ignored.');
  if(el?.startsWith('o-'))$(el)?.focus();
+ $('tsum').textContent=`${S.min} faan to win, limit ${S.cap}, ${S.spice?'half':'full'} spicy`;
  $('pay').innerHTML=Array.from({length:S.cap+1},(_,i)=>i).filter(i=>i>=S.min).map(i=>`<tr class="${i==(S.sv?(ok?f:-1):Math.min(S.tf,S.cap))?'cur':''}"><td>${i}${i==S.cap?' (limit)':''}</td><td>${pts(i).toLocaleString('en')}</td><td>${i?(pts(i)/2).toLocaleString('en'):'n/a'}</td></tr>`).join('');
  track();
 }
@@ -377,8 +386,9 @@ seg('min','min',[[0,'0'],[1,'1'],[3,'3']],score);seg('cap','cap',[[8,'8'],[10,'1
 /* ---------- score tracker ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nm=i=>S.names[i].trim()||'Player '+(i+1),sg=n=>(n>0?'+':n<0?'\u2212':'')+Math.abs(n).toLocaleString('en');
 function view(){$('v0').hidden=S.sv!=0;$('v1').hidden=S.sv!=1;(S.sv?$('cgrid'):$('tgrid')).append($('tset'))}
-$('pl').innerHTML=[0,1,2,3].map(i=>`<div id="p${i}"><input id="n${i}" maxlength="14" autocomplete="off" placeholder="Player ${i+1}" aria-label="Name of player ${i+1}" value="${esc(S.names[i])}"><b></b></div>`).join('');
-$('pl').oninput=e=>{S.names[+e.target.id[1]]=e.target.value;save();track()};
+$('ns').innerHTML=[0,1,2,3].map(i=>`<label class="lab" for="n${i}">Player ${i+1}</label><input id="n${i}" maxlength="14" autocomplete="off" placeholder="Player ${i+1}" value="${esc(S.names[i])}">`).join('');
+$('ns').oninput=e=>{S.names[+e.target.id[1]]=e.target.value;save();track()};$('nok').onclick=()=>$('nd').close();
+const names=i=>{$('nd').showModal();i>=0?$('n'+i).select():$('nh').focus()};$('ren').onclick=()=>names(-1);
 const rules=()=>S.log[S.ed]?.r||[S.min,S.cap,S.spice]; /* an edited hand keeps the table rules it was played under */
 function deal(){const[mn,cp,sp]=rules(); /* points each player gains or loses, or a message if the hand is not ready */
  if(S.tw==-2)return[0,0,0,0];if(S.tw<0)return'Pick who won, or No winner.';if(!S.how&&S.td<0)return'Pick who discarded the winning tile.';
@@ -389,19 +399,22 @@ function deal(){const[mn,cp,sp]=rules(); /* points each player gains or loses, o
 let wipe='',wt;
 function track(){
  const el=document.activeElement?.id,sum=[0,1,2,3].map(i=>S.log.reduce((a,h)=>a+h.d[i],0)),top=Math.max(...sum);
- sum.forEach((v,i)=>{$('p'+i).querySelector('b').textContent=sg(v);$('p'+i).classList.toggle('lead',top>0&&v==top)});
  const chip=(g,i,on)=>`<button id="${g}${i}" data-i="${i}" aria-pressed="${on}">${esc(nm(i))}</button>`;
  $('tw').innerHTML=[0,1,2,3].map(i=>chip('w',i,S.tw==i)).join('')+`<button id="w-2" data-i="-2" aria-pressed="${S.tw==-2}">No winner</button>`;
  $('td').innerHTML=[0,1,2,3].filter(i=>i!=S.tw).map(i=>chip('k',i,S.td==i)).join('');
- $('tdw').hidden=!!S.how;$('tww').hidden=S.tw==-2;const ed=S.ed>=0;$('eh').textContent=ed?`Editing hand ${S.ed+1}`:'Record a hand';$('rec').textContent=ed?'Save changes':'Record hand';if(el!='tf')$('tf').value=S.tf;
+ $('tdw').hidden=!!S.how;$('tww').hidden=S.tw==-2;const ed=S.ed>=0;$('delh').hidden=!ed;$('ft').classList.toggle('ed',ed);$('eh').textContent=ed?`Editing hand ${S.ed+1}`:'Record a hand';$('rec').textContent=ed?'Save changes':'Record hand';if(el!='tf')$('tf').value=S.tf;
  const d=deal(),ok=Array.isArray(d);$('rec').disabled=!ok;
  $('res').innerHTML=!ok?d:S.tw==-2?'The wall ran out. Nobody pays.':(S.how?`Each of the other three pays <b>${esc(nm(S.tw))} ${sg(-d.find(x=>x<0)).slice(1)}</b>, for ${sg(d[S.tw]).slice(1)} in total.`:`${esc(nm(S.td))} pays <b>${esc(nm(S.tw))} ${sg(d[S.tw]).slice(1)}</b>.`)+(S.tf>rules()[1]?` Counted as ${rules()[1]}, your table's limit.`:'');
- const run=[0,0,0,0],gs=[],row=(d,t)=>`<div class="d">${d.map((v,j)=>`<span>${esc(nm(j))}<b>${sg(v)}</b>${t?`<small>total ${sg(t[j])}</small>`:''}</span>`).join('')}</div>`;
- S.log.forEach((h,i)=>{const q=h.q||'E';h.d.forEach((v,j)=>run[j]+=v);let g=gs.at(-1);if(g?.q!=q)gs.push(g={q,d:[0,0,0,0],l:[]});h.d.forEach((v,j)=>g.d[j]+=v);
-  g.l.push(`<li class="${S.ed==i?'on':''}"><p><b>${i+1}. ${h.w<0?'No winner</b>, the wall ran out':esc(nm(h.w))+`</b> won with ${h.f} faan${h.by<0?' by self-draw':', from '+esc(nm(h.by))}`}</p><div class="bt"><button class="ghost ed" id="e${i}" data-e="${i}" aria-label="Edit hand ${i+1}">Edit</button><button class="ghost ${wipe=='x'+i?'sure':'del'}" id="x${i}" data-x="${i}" aria-label="Delete hand ${i+1}">${wipe=='x'+i?'Tap again':'Delete'}</button></div>${row(h.d,run)}</li>`)});
- $('log').innerHTML=gs.length?gs.reverse().map(g=>`<div class="rd"><h4>${WN[g.q]} round <span class="sub" style="font-weight:500">· ${g.l.length} hand${g.l.length>1?'s':''}</span></h4>${row(g.d)}</div><ol class="log" style="margin:0">${g.l.reverse().join('')}</ol>`).join(''):'<p class="sub" style="margin-top:12px">No hands yet. Tap Record hand after the first one, and it will show here.</p>';
+ const gs=[],num=(v,c='')=>`<b class="${v>0&&!c?'up':v?'':'z'} ${c}">${sg(v)}</b>`,cells=d=>d.map(v=>`<span role="cell">${num(v)}</span>`).join('');
+ S.log.forEach((h,i)=>{const q=h.q||'E';let g=gs.at(-1);if(g?.q!=q)gs.push(g={q,d:[0,0,0,0],l:[]});h.d.forEach((v,j)=>g.d[j]+=v);
+  const how=h.w<0?'no winner':`${nm(h.w)} won ${h.f} faan ${h.by<0?'by self-draw':'from '+nm(h.by)}`;
+  g.l.push(`<div class="sw" role="presentation"><i aria-hidden="true">Edit</i><i aria-hidden="true">Delete</i><div class="tr" role="row" data-r="${i}"><span role="rowheader"><button id="e${i}" aria-label="Edit hand ${i+1}: ${esc(how)}">${i+1}<small>${h.w<0?'no win':h.f+' faan'}</small></button></span>${cells(h.d)}</div></div>`)});
+ $('log').setAttribute('role','table');$('log').setAttribute('aria-label','Points won or lost in each hand');
+ $('log').innerHTML=`<div class="tr hd ${Math.max(...sum.map(Math.abs))>9999?'big':''}" role="row"><span role="columnheader"><small>Hand</small><small>Total</small></span>${sum.map((v,i)=>`<span role="columnheader"><button id="h${i}" data-n="${i}" aria-label="${esc(nm(i))}, total ${sg(v)}. Change name"><i>${esc(nm(i))}</i><b class="${top>0&&v==top?'up':''}">${sg(v)}</b></button></span>`).join('')}</div>`+
+  (gs.length?gs.reverse().map(g=>`<div class="tr rd" role="row"><span role="rowheader">${WN[g.q]}</span>${cells(g.d)}</div>${g.l.reverse().join('')}`).join(''):'<p class="sub" style="padding:18px 16px 6px">No hands yet. Tap Record hand after the first one, and it will show here.</p>');
+ $('hint').hidden=!S.log.length;
  $('acts').innerHTML=S.log.length?`<button class="ghost ${wipe=='new'?'sure':'del'}" id="new">${wipe=='new'?'Tap again to clear all scores':'Start a new game'}</button>`:'';
- if(el&&/^([wkxe]-?\d+|new)$/.test(el))$(el)?.focus();
+ if(el&&/^([wkeh]-?\d+|new)$/.test(el))$(el)?.focus();
 }
 const arm=k=>{if(wipe==k){wipe='';return true}wipe=k;clearTimeout(wt);wt=setTimeout(()=>{wipe='';track()},3000);track();return false};
 $('tw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tw=+b.dataset.i;if(S.td==S.tw)S.td=-1;save();track()};
@@ -410,19 +423,27 @@ const setF=v=>{S.tf=Math.max(0,Math.min(99,Math.floor(+v)||0));save();score()};
 $('tm').onclick=()=>setF(S.tf-1);$('tp').onclick=()=>setF(S.tf+1);$('tf').oninput=e=>setF(e.target.value);$('tf').onfocus=e=>e.target.select();$('tf').onblur=e=>e.target.value=S.tf;
 const reset=()=>{S.ed=S.tw=S.td=-1;S.how=0;S.tf=Math.max(S.min,1);S.tr=S.round;save();dHow();dTr();score()};
 let keep=false,tt; /* keep: the form closed to count faan and will reopen */
-const open=()=>{keep=false;$('form').showModal();$('form').scrollTop=0},toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2500)};
+const open=()=>{keep=false;$('form').showModal();$('form').scrollTop=0},toast=(t,undo)=>{$('toast').textContent=t;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{$('toast').classList.remove('on');undo()};$('toast').append(b)}$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),undo?7000:2500)};
 $('fab').onclick=()=>{if(S.ed>=0)reset();open()};
 $('form').onclose=()=>{if(!keep&&S.ed>=0)reset()}; /* closing drops an edit, but keeps a new hand half filled in */
 $('rec').onclick=()=>{const d=deal();if(!Array.isArray(d))return;const no=S.tw==-2,h={q:S.tr,w:S.tw,by:no||S.how?-1:S.td,f:no?0:S.tf,d,r:rules()},i=S.ed;
  S.log=i<0?[...S.log,h]:S.log.map((x,j)=>j==i?h:x);reset();$('form').close();toast(i<0?`Hand ${S.log.length} recorded`:`Hand ${i+1} updated`);if(i<0)scrollTo({top:0})};
 $('can').onclick=()=>{reset();$('form').close()};
-$('log').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.e){const h=S.log[S.ed=+b.dataset.e];S.tr=h.q||'E';S.tw=h.w;S.how=h.w>=0&&h.by<0?1:0;S.td=h.by;S.tf=h.w<0?Math.max(S.min,1):h.f;save();dHow();dTr();score();open();return}
- if(arm(b.id)){const i=+b.dataset.x,was=S.ed;S.log=S.log.filter((_,j)=>j!=i);if(was==i)return reset();if(was>i)S.ed--;save();score()}};
-$('acts').onclick=e=>{if(e.target.id=='new'&&arm('new')){S.log=[];reset()}};
+const edit=i=>{const h=S.log[S.ed=i];S.tr=h.q||'E';S.tw=h.w;S.how=h.w>=0&&h.by<0?1:0;S.td=h.by;S.tf=h.w<0?Math.max(S.min,1):h.f;save();dHow();dTr();score();open()};
+const del=i=>{const h=S.log[i];S.log=S.log.filter((_,j)=>j!=i);if(S.ed>=0)reset();else{save();score()}toast(`Hand ${i+1} deleted`,()=>{S.log=[...S.log.slice(0,i),h,...S.log.slice(i)];save();score()})};
+$('delh').onclick=()=>{const i=S.ed;del(i);$('form').close()};
+let sw=null,moved=false; /* swipe: right edits, left deletes; a tap also edits */
+$('log').onpointerdown=e=>{moved=false;const t=e.target.closest('[data-r]');sw=t&&e.button==0?{t,x:e.clientX,y:e.clientY,dx:0,on:false}:null};
+$('log').onpointermove=e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+ if(!sw.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(Math.abs(dx)<10)return;sw.on=moved=true;sw.t.setPointerCapture(e.pointerId);sw.t.classList.add('drag')}
+ sw.dx=Math.max(-150,Math.min(150,dx));sw.t.style.transform=`translateX(${sw.dx}px)`;sw.t.parentNode.className='sw '+(sw.dx>0?'r':'l')};
+const letGo=ok=>{if(!sw)return;const{t,dx,on}=sw;sw=null;if(!on)return;t.classList.remove('drag');t.style.transform='';setTimeout(()=>t.parentNode&&(t.parentNode.className='sw'),200);if(ok&&Math.abs(dx)>=80)dx>0?edit(+t.dataset.r):del(+t.dataset.r)};
+$('log').onpointerup=()=>letGo(true);$('log').onpointercancel=()=>letGo(false);
+$('log').onclick=e=>{if(moved){moved=false;return}const n=e.target.closest('[data-n]'),t=e.target.closest('[data-r]');if(n)names(+n.dataset.n);else if(t)edit(+t.dataset.r)};
+$('acts').onclick=e=>{if(e.target.id=='new'&&arm('new')){S.log=[];reset();$('toast').classList.remove('on')}};
 $('help').onclick=()=>{keep=true;$('form').close();S.sv=1;save();dSv();view();score();scrollTo(0,0)};
 if(S.ed>=0)S.ed=S.tw=S.td=-1;S.tr=S.round;
-const dTr=seg('tr','tr',winds,()=>{if(S.ed<0){S.round=S.tr;save();dRound();play();score()}}),dHow=seg('how','how',[[0,'On a discard'],[1,'Self-draw']],track),dSv=seg('sv','sv',[[0,'Track scores'],[1,'Count a hand']],()=>{if(!S.sv&&S.ed>=0)reset();view();score()});view();
+const dTr=seg('tr','tr',winds,()=>{if(S.ed<0){S.round=S.tr;save();dRound();play();score()}}),dHow=seg('how','how',[[0,'On a discard'],[1,'Self-draw']],track),dSv=seg('sv','sv',[[0,'Track scores'],[1,'Count a hand']],()=>{if(!S.sv&&S.ed>=0)reset();view();score()});view();if(innerWidth>=860)$('tset').open=true;
 
 /* ---------- setup ---------- */
 $('words').innerHTML=[['Seung','上','surng','Claiming a run from the player on your left. Called chow in English, which rhymes with now.'],['Pung','碰','poong, short oo as in book','Claiming a third matching tile from anyone.'],['Gong','槓','gong, like the instrument','Kong. Four of a kind.'],['Sik wu','食糊','sick woo','I win.'],['Ji mo','自摸','jee maw','Self-draw. Winning on a tile you drew yourself.'],['Faan','番','fahn','The scoring unit. More faan means a bigger payment.'],['Fa','花','fah','Flower. You lay it down and draw again.'],['Jong','莊','jawng','The dealer, who sits East.']].map(([a,z,snd,p])=>`<div><dt>${a}<span class="zh">${z}</span></dt><dd><b>Say: ${snd}</b><br>${p}</dd></div>`).join('');
