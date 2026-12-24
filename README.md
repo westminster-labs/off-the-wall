@@ -5,7 +5,7 @@ A beginner's companion for Hong Kong style mahjong. Keep it open on your phone w
 - **Play:** what to do on your turn, what you can claim, and turn order for your seat
 - **Tiles:** all 144 tiles, with names and pronunciation
 - **Hands:** 16 winning hands with example tiles and faan
-- **Score:** add up a hand and see who pays
+- **Score:** enter the faan for each win and keep running totals for four players, or count a hand step by step
 - **Setup:** building the wall, dealing, house rules and common words
 
 Everything is in `index.html`, with no build step. Open it in a browser, or serve it with GitHub Pages.
