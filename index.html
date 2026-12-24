@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mahjong table companion</title>
-<meta name="claude:search" content="A beginner's reference app to keep open while playing Hong Kong style mahjong. Pick your seat to see turn order and who you can claim from, look up every tile, browse winning hands with example tiles, add up faan, keep a running score for four players, and follow setup steps. Bright white cards, pale mint panels and drawn mahjong tiles. Also: mahjong cheat sheet, mahjong rules, faan calculator.">
+<meta name="claude:search" content="A beginner's reference app to keep open while playing Hong Kong style mahjong. Pick your seat to see turn order and who you can claim from, look up every tile, browse winning hands with example tiles, add up faan, keep a running score for four players, and follow setup steps. White cards, mint panels, a light and dark switch and drawn mahjong tiles. Also: mahjong cheat sheet, mahjong rules, faan calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d3f0e3">
 <meta name="description" content="A beginner's companion for Hong Kong style mahjong: tiles, turns, hands and scoring.">
@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=一二三四五六七八九萬東南西北中發梅蘭菊竹春夏秋冬">
 <style>
-:root{color-scheme:only light;--bg:#f5fbf8;--card:#fff;--line:#dceae4;--ink:#1c2b26;--sub:#56665f;--red:#c9302b;--fill:#d3352f;--go:#0f7f5f;--gsoft:#def4ea;--edit:#2563c4;--pos:#0a6b4f;--blue:#1f5bb8;--bsoft:#e8f1fd;--soft:#fdeceb;--track:#e7f2ed;--on:#fff;--felt:#d3f0e3;--deep:#0b4a39;--shadow:0 1px 2px rgba(15,80,60,.04),0 6px 18px rgba(15,80,60,.07)}
+:root{color-scheme:only light;--bg:#f5fbf8;--card:#fff;--line:#dceae4;--ink:#1c2b26;--sub:#56665f;--red:#c9302b;--fill:#d3352f;--go:#0f7f5f;--gsoft:#def4ea;--edit:#2563c4;--pos:#0a6b4f;--blue:#1f5bb8;--bsoft:#e8f1fd;--soft:#fdeceb;--track:#e7f2ed;--on:#fff;--felt:#d3f0e3;--deep:#0b4a39;--toast:#0b4a39;--arrow:#0f7f5f;--shadow:0 1px 2px rgba(15,80,60,.04),0 6px 18px rgba(15,80,60,.07)}
+:root[data-mode=dark]{color-scheme:only dark;--bg:#12211c;--card:#1b2f28;--line:#2f473e;--ink:#eef6f2;--sub:#adc2b9;--red:#ff9d94;--go:#12805f;--gsoft:#22493c;--pos:#7fe0b8;--blue:#a3c7ff;--bsoft:#22395a;--soft:#4a2927;--track:#263d35;--on:#42645a;--felt:#1f5344;--deep:#e2f7ee;--toast:#0a5c45;--arrow:#7fe0b8;--shadow:0 1px 2px rgba(0,0,0,.12),0 6px 18px rgba(0,0,0,.14)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:104px;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1080px;margin:auto;padding:0 16px}
@@ -20,23 +21,24 @@ h1,h2,h3,p,ol,ul,dl,dd{margin:0}h1{font-size:19px;letter-spacing:-.02em}h2{font-
 section>.sub,#v1>.sub{margin:8px 0 20px;max-width:62ch}section h2+*{scroll-margin-top:80px}.group{margin:32px 0 12px;font-size:21px}
 .t{display:block;width:var(--w,38px);height:auto;flex:none}.zh{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;transition:transform .15s,background .15s}button:active{transform:scale(.97)}
-:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
 .seg{display:flex;background:var(--track);border-radius:999px;padding:4px;gap:2px}.seg button{flex:1;min-height:44px;border-radius:999px;font-weight:600;font-size:15px;padding:0 10px;color:var(--sub)}.seg [aria-pressed=true]{background:var(--on);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
 .two{display:grid;gap:16px}@media(min-width:860px){.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{if(JSON.parse(localStorage.getItem('mahjong-companion')||'{}').mode=='dark')document.documentElement.dataset.mode='dark'}catch{}</script>
 </head>
 <body>
 <div id="sprite" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"></div>
 <style>
-header{background:var(--felt);color:var(--deep);margin-bottom:18px}header .sub{color:inherit}header .wrap{display:flex;align-items:center;gap:10px;padding-block:14px}header h1,header .sub{white-space:nowrap}header .sub{margin-left:auto;font-size:14px}header i{font-style:normal}@media(max-width:480px){h1{font-size:17px}header i{display:none}header .sub::before{content:"HK "}#mode button{font-size:14px;padding:0 4px;white-space:nowrap}}
+header{background:var(--felt);color:var(--deep);margin-bottom:18px}header .sub{color:inherit}header .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}header h1,header .sub{white-space:nowrap}header .sub{margin-left:auto;font-size:14px}#mode-t{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;margin:-4px -8px -4px 0}#mode-t svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}@media(max-width:480px){h1{font-size:17px}header .sub{display:none}#mode-t{margin-left:auto}#mode button{font-size:14px;padding:0 4px;white-space:nowrap}}
 nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
 nav a{flex:1;max-width:130px;min-height:54px;display:grid;place-items:center;align-content:center;gap:3px;color:var(--sub);text-decoration:none;font-size:13px;font-weight:600;border-radius:12px}
 nav a[aria-current]{color:var(--pos);background:var(--gsoft)}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 main{padding-top:10px}
 </style>
-<header><div class="wrap"><svg class="t" style="--w:24px" viewBox="0 0 60 82" aria-hidden="true"><use href="#zR"/></svg><h1>Mahjong table companion</h1><span class="sub"><i>Hong Kong </i>rules</span></div></header>
+<header><div class="wrap"><svg class="t" style="--w:24px" viewBox="0 0 60 82" aria-hidden="true"><use href="#zR"/></svg><h1>Mahjong table companion</h1><span class="sub">Hong Kong rules</span><button id="mode-t"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button></div></header>
 <nav aria-label="Main">
 <a href="#play"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg>Play</a>
 <a href="#score"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>Score</a>
@@ -49,7 +51,7 @@ main{padding-top:10px}
 <style>
 @media(max-width:859px){.guide>.card{order:-1}}.felt{background:var(--felt);border-radius:16px;overflow:hidden;color:var(--deep)}.felt svg{display:block;width:100%;max-height:330px}.felt text{fill:var(--deep);font:600 13px "Plus Jakarta Sans",system-ui,sans-serif;text-anchor:middle}
 .pick{display:grid;gap:12px;padding:0 16px 16px}.pick label,.lab{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-.pick .seg{background:rgba(15,127,95,.16)}.pick .seg button{color:var(--deep)}.pick .seg [aria-pressed=true]{background:#fff}
+.pick .seg{background:rgba(15,127,95,.16)}.pick .seg button{color:var(--deep)}.pick .seg [aria-pressed=true]{background:var(--on)}
 .pass{min-height:48px;border-radius:12px;border:1px solid var(--go);font-weight:600;color:var(--deep)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:16px}.facts dt{font-size:14px;color:var(--sub)}.facts dd{font-weight:700}
 .steps{list-style:none;padding:0;counter-reset:s}.steps>li{counter-increment:s;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line)}.steps>li:first-child{border:0}
@@ -145,7 +147,7 @@ dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));b
 .en .lab{margin-top:16px}.fl{display:flex;justify-content:space-between;align-items:end}.fl button{min-height:44px;font-weight:600;font-size:15px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 #form{padding-bottom:0}.ft{position:sticky;bottom:0;background:var(--card);display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:14px 0 calc(16px + env(safe-area-inset-bottom,0px));margin-top:4px}.ft p{grid-column:1/-1;min-height:48px;align-self:center}.ft .btn{margin:0;min-height:50px}
 #fab{position:fixed;z-index:4;right:max(16px,calc(50vw - 524px));bottom:calc(84px + env(safe-area-inset-bottom,0px));min-height:56px;padding:0 22px 0 16px;border-radius:999px;background:var(--go);color:#fff;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.3)}#fab svg{width:24px;height:24px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}#v0{padding-bottom:72px}@media(min-width:860px){#tgrid{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
-#toast{position:fixed;z-index:6;left:50%;bottom:calc(156px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--deep);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;width:max-content;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+#toast{position:fixed;z-index:6;left:50%;bottom:calc(156px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--toast);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;width:max-content;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
 .num{display:flex;gap:8px}.num button{width:56px;min-height:56px;border-radius:12px;background:var(--track);font-size:26px;font-weight:600}.num input{flex:1;width:100%;min-height:56px;text-align:center;font:700 28px "Plus Jakarta Sans",system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;appearance:textfield;-moz-appearance:textfield}.num input::-webkit-inner-spin-button{display:none}
 .btn:disabled{background:var(--track);color:var(--sub);cursor:default}.btn.alt,.ghost{background:none;border:1px solid var(--line);color:inherit;min-height:46px;border-radius:12px;font-weight:600;padding:0 14px}
 .ghost.del{color:var(--red);background:var(--soft);border-color:var(--red)}.ghost.sure{background:var(--fill);border-color:var(--fill);color:#fff}
@@ -161,7 +163,7 @@ dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));b
 #tset summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;justify-content:space-between;min-height:28px}#tset summary::-webkit-details-marker{display:none}#tset summary::after{content:"Change";color:var(--blue);font-weight:600;font-size:15px}#tset[open] summary::after{content:"Hide"}#tset summary p{order:1;width:100%;font-size:15px;color:var(--sub)}
 #nd input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;padding:0 14px}#nd .lab{margin-top:14px}
 #toast button{color:#a5ecd0;font-weight:700;margin-left:14px;min-height:32px;padding:0 4px}#toast.on{pointer-events:auto}.ft.ed{grid-template-columns:auto auto 1fr}
-.col{display:grid;gap:16px}.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.col{display:grid;gap:16px}[data-mode=dark] .pick .seg{background:rgba(0,0,0,.24)}[data-mode=dark] dialog::backdrop{background:rgba(0,0,0,.62)}.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
 <section id="score" hidden>
 <div class="seg" id="sv" role="group" aria-label="Score view" style="max-width:460px;margin-bottom:20px"></div>
@@ -193,7 +195,7 @@ dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));b
 <style>.house li{padding:10px 0;border-top:1px solid var(--line)}.house{list-style:none;padding:0;margin-top:8px}.house li:first-child{border:0}.house b{display:block}.words{display:grid;gap:0 24px}@media(min-width:700px){.words{grid-template-columns:1fr 1fr}}.words div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.words dt{font-weight:700}.words dt .zh{display:block;font-size:18px;color:var(--red)}.words dd{color:var(--sub)}#setup .card>h3{margin-bottom:4px}</style>
 <section id="setup" hidden>
 <h2>Set up and start a hand</h2>
-<p class="sub">Four players, 144 tiles, about ten minutes the first time.</p>
+<p class="sub">Hong Kong style, with four players and 144 tiles. Allow about ten minutes the first time.</p>
 <div class="two">
  <div class="card"><h3>Before the first turn</h3><ol class="steps">
   <li><b>Choose seats</b><span>Roll dice or draw wind tiles. East deals first. South sits to East's right, then West, then North.</span></li>
@@ -280,10 +282,10 @@ const seg=(id,key,list,cb)=>{const el=$(id),d=()=>el.innerHTML=list.map(([v,l],i
 const at=n=>W[(W.indexOf(S.seat)+n)%4];
 function play(){
  const P=[[170,250,'You',0],[293,140,'Next',1],[170,32,'Across',2],[47,140,'Before you',3]];
- const back=(x,y,v)=>`<rect x="${x}" y="${y}" width="${v?11:15}" height="${v?15:11}" rx="2" fill="#35ab85" stroke="#d3f0e3"/>`;let w='';
+ const back=(x,y,v)=>`<rect x="${x}" y="${y}" width="${v?11:15}" height="${v?15:11}" rx="2" fill="#35ab85" stroke="var(--felt)"/>`;let w='';
  for(let i=0;i<8;i++){w+=back(108+i*15.5,83)+back(108+i*15.5,206)+back(95,88+i*15.5,1)+back(234,88+i*15.5,1)}
- $('table').innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f7f5f"/></marker></defs>${w}`+
- ['M205 262Q276 258 288 196','M286 98Q272 40 210 38','M130 38Q68 40 54 98','M52 196Q64 258 135 262'].map(d=>`<path d="${d}" fill="none" stroke="#0f7f5f" stroke-width="2.5" marker-end="url(#ar)"/>`).join('')+
+ $('table').innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--arrow)"/></marker></defs>${w}`+
+ ['M205 262Q276 258 288 196','M286 98Q272 40 210 38','M130 38Q68 40 54 98','M52 196Q64 258 135 262'].map(d=>`<path d="${d}" fill="none" stroke="var(--arrow)" stroke-width="2.5" marker-end="url(#ar)"/>`).join('')+
  P.map(([x,y,l,n])=>`<svg x="${x-14}" y="${y-22}" width="28" height="38" viewBox="0 0 60 82"><use href="#w${at(n)}"/></svg><text x="${x}" y="${y+32}">${l}</text>`).join('')+
  `<text x="170" y="142" style="font-size:17px">${WN[S.round]} round</text><text x="170" y="164">Play goes right</text>`;
  $('table').setAttribute('aria-label',`You are ${WN[S.seat]}. ${WN[at(1)]} is on your right and plays next, ${WN[at(2)]} is across, ${WN[at(3)]} is on your left.`);
@@ -447,6 +449,12 @@ const dTr=seg('tr','tr',winds,()=>{if(S.ed<0){S.round=S.tr;save();dRound();play(
 
 /* ---------- setup ---------- */
 $('words').innerHTML=[['Seung','上','surng','Claiming a run from the player on your left. Called chow in English, which rhymes with now.'],['Pung','碰','poong, short oo as in book','Claiming a third matching tile from anyone.'],['Gong','槓','gong, like the instrument','Kong. Four of a kind.'],['Sik wu','食糊','sick woo','I win.'],['Ji mo','自摸','jee maw','Self-draw. Winning on a tile you drew yourself.'],['Faan','番','fahn','The scoring unit. More faan means a bigger payment.'],['Fa','花','fah','Flower. You lay it down and draw again.'],['Jong','莊','jawng','The dealer, who sits East.']].map(([a,z,snd,p])=>`<div><dt>${a}<span class="zh">${z}</span></dt><dd><b>Say: ${snd}</b><br>${p}</dd></div>`).join('');
+
+/* ---------- light and dark ---------- */
+const paint=()=>{const d=S.mode=='dark',b=$('mode-t');if(d)document.documentElement.dataset.mode='dark';else delete document.documentElement.dataset.mode;
+ b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.firstChild.innerHTML=d?'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>':'<path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z"/>';
+ document.querySelector('meta[name=theme-color]').content=d?'#1f5344':'#d3f0e3'};
+$('mode-t').onclick=()=>{S.mode=S.mode=='dark'?'light':'dark';save();paint()};paint();
 
 /* ---------- navigation ---------- */
 const TABS=['play','tiles','hands','score','setup'];let first=true;
