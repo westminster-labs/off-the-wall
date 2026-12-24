@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Mahjong table companion</title>
-<meta name="claude:search" content="A beginner's reference app to keep open while playing Hong Kong style mahjong. Pick your seat to see turn order and who you can claim from, look up every tile, browse winning hands with example tiles, add up faan, keep a running score for four players, open a one-screen game summary, and follow setup steps. White cards, mint panels, a light and dark switch and drawn mahjong tiles. Also: mahjong cheat sheet, mahjong rules, faan calculator.">
+<title>Off the Wall mahjong</title>
+<meta name="claude:search" content="Off the Wall is a beginner's reference app to keep open while playing Hong Kong style mahjong. Pick your seat to see turn order and who you can claim from, look up every tile, browse winning hands with example tiles, add up faan, keep a running score for four players, open a one-screen game summary, and follow setup steps. White cards, mint panels, a light and dark switch and drawn mahjong tiles. Also: mahjong cheat sheet, mahjong rules, faan calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d3f0e3">
 <meta name="description" content="A beginner's companion for Hong Kong style mahjong: tiles, turns, hands and scoring.">
@@ -32,13 +32,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 <body>
 <div id="sprite" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"></div>
 <style>
-header{background:var(--felt);color:var(--deep);margin-bottom:18px}header .sub{color:inherit}header .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}header h1,header .sub{white-space:nowrap}header .sub{margin-left:auto;font-size:14px}#mode-t{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;margin:-4px -8px -4px 0}#mode-t svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}@media(max-width:480px){h1{font-size:17px}header .sub{display:none}#mode-t{margin-left:auto}#mode button{font-size:14px;padding:0 4px;white-space:nowrap}}
+header{background:var(--felt);color:var(--deep);margin-bottom:18px}header .sub{color:inherit}header .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}header h1,header .sub{white-space:nowrap}header .sub{margin-left:auto;font-size:14px}#mode-t{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;margin:-4px -8px -4px 0}#mode-t svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}@media(max-width:480px){h1{font-size:19px}#mode button{font-size:14px;padding:0 4px;white-space:nowrap}}
 nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
 nav a{flex:1;max-width:130px;min-height:54px;display:grid;place-items:center;align-content:center;gap:3px;color:var(--sub);text-decoration:none;font-size:13px;font-weight:600;border-radius:12px}
 nav a[aria-current]{color:var(--pos);background:var(--gsoft)}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 main{padding-top:10px}
 </style>
-<header><div class="wrap"><svg class="t" style="--w:24px" viewBox="0 0 60 82" aria-hidden="true"><use href="#zR"/></svg><h1>Mahjong table companion</h1><span class="sub">Hong Kong rules</span><button id="mode-t"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button></div></header>
+<header><div class="wrap"><svg class="t" style="--w:24px" viewBox="0 0 60 82" aria-hidden="true"><use href="#zR"/></svg><h1>Off the Wall</h1><span class="sub">Hong Kong mahjong</span><button id="mode-t"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button></div></header>
 <nav aria-label="Main">
 <a href="#play"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg>Play</a>
 <a href="#score"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>Score</a>
