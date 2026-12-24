@@ -4,7 +4,7 @@ A beginner's companion for Hong Kong style mahjong. Keep it open on your phone w
 
 - **Play:** what to do on your turn, what you can claim, and turn order for your seat
 - **Tiles:** all 144 tiles, with names and pronunciation
-- **Hands:** 16 winning hands with example tiles and faan
+- **Hands:** 29 winning hands, including combos, with example tiles and faan
 - **Score:** enter the faan for each win and keep a round-by-round log you can edit, or count a hand step by step
 - **Setup:** building the wall, dealing, house rules and common words
 

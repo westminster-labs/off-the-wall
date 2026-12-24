@@ -132,6 +132,7 @@ dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));b
 <div class="sets" id="sets"></div>
 <h3 class="group">Winning hands</h3>
 <div class="seg" id="hf" role="group" aria-label="Filter hands" style="max-width:460px;margin-bottom:14px"></div>
+<p class="sub" id="hn" style="margin-bottom:14px;max-width:62ch">When a hand fits more than one pattern, add the faan together. Extras such as self-draw, no claimed sets and no flowers go on top, up to your table's limit.</p>
 <div class="hands" id="hl"></div>
 </section>
 
@@ -335,9 +336,23 @@ const HANDS=[['Chicken hand','雞糊|guy woo','0','d234 c777 b567 b123 d99','Any
 ['Nine gates','九子連環|gow jee leen wahn','10','c111 c2345678 c999 c5','1112345678999 in one suit, plus any tile of that suit. Fully hidden.',1],
 ['Great winds','大四喜|dye say hay','13','wEEE wSSS wWWW wNNN d55','Pungs of all four winds.',1],
 ['Thirteen orphans','十三么|sup sahm yee-oo','13','d19 b19 c19 wESWN zRGW zR','One of every 1, 9, wind and dragon, plus a double of any one of them.',1],
-['All kongs','十八羅漢|sup baht law hawn','13','d2222 b6666 c3333 zGGGG b11','Four kongs and a pair, 18 tiles in all.',1]];
-function hands(){$('hl').innerHTML=HANDS.filter(h=>h[5]==S.hf).map(([n,z,f,t,p])=>`<article class="card"><div class="top"><div><h3>${n}</h3><span class="sub"><span class="zh">${z.split("|")[0]}</span> · ${z.split("|")[1]}</span></div><div class="faan"><b>${f}</b>faan</div></div><div class="hand">${H(t)}</div><p class="sub">${p}</p></article>`).join('')}
-seg('hf','hf',[[0,'Start with these'],[1,'Big hands']],hands);
+['All kongs','十八羅漢|sup baht law hawn','13','d2222 b6666 c3333 zGGGG b11','Four kongs and a pair, 18 tiles in all.',1],
+/* combos: two or more patterns in one hand. The last item shows the sum */
+['One suit, all runs, with honours','混一色平糊|wun yut sick ping woo','4','d123 d456 d567 d789 wEE','Four runs in one suit, with a pair of winds or dragons.',2,'Mixed one suit 3 + common hand 1'],
+['One suit with a dragon pung','混一色|wun yut sick','4','d123 d456 d789 zGGG d55','A very reachable hand. The dragon pung gives you the honours and an extra faan.',2,'Mixed one suit 3 + dragon pung 1'],
+['All pungs with a dragon','對對糊|doy doy woo','4','b333 d666 c888 zRRR d22','Any suits. A second dragon pung makes it 5.',2,'All pungs 3 + dragon pung 1'],
+['Ends and honours, all pungs','花么九|fah yee-oo gow','4+','d111 d999 c111 wSSS zRR','Only 1s, 9s, winds and dragons, all in pungs. Dragon pungs and your own winds add more.',2,'All pungs 3 + mixed orphans 1'],
+['One suit with honours, all pungs','混一色對對糊|wun yut sick doy doy woo','6+','b222 b555 b888 wNNN wWW','Pungs in one suit plus winds or dragons. A dragon pung or your own wind adds 1.',2,'Mixed one suit 3 + all pungs 3'],
+['One suit with honours, seven pairs','混一色七對子|wun yut sick chut doy jee','7','c22 c33 c55 c77 wEE wSS zRR','Seven pairs from one suit plus winds and dragons. Only where seven pairs is allowed.',2,'Seven pairs 4 + mixed one suit 3'],
+['All one suit, all runs','清一色平糊|ching yut sick ping woo','8','c123 c234 c567 c678 c99','A single suit where every set is a run.',2,'All one suit 7 + common hand 1'],
+['Small dragons in one suit','混一色小三元|wun yut sick see-oo sahm yoon','8','zRRR zGGG zWW d234 d678','Small dragons with both other sets in the same suit.',2,'Small dragons 5 + mixed one suit 3'],
+['Small dragons, all pungs','對對糊小三元|doy doy woo see-oo sahm yoon','8','zRRR zGGG zWW d222 c777','Small dragons with no runs. Keep the last two pungs in one suit and it becomes 11.',2,'Small dragons 5 + all pungs 3'],
+['All one suit, all pungs','清一色對對糊|ching yut sick doy doy woo','10','d222 d444 d666 d888 d55','One suit, and every set is a pung or kong. No runs, winds or dragons.',2,'All one suit 7 + all pungs 3'],
+['All one suit, seven pairs','清一色七對子|ching yut sick chut doy jee','11','b11 b22 b44 b55 b66 b88 b99','Seven pairs, all in one suit. Only where seven pairs is allowed.',2,'All one suit 7 + seven pairs 4'],
+['Great dragons in one suit','混一色大三元|wun yut sick dye sahm yoon','11','zRRR zGGG zWWW b345 b88','All three dragon pungs, with the rest in one suit.',2,'Great dragons 8 + mixed one suit 3'],
+['Small winds, all pungs','對對糊小四喜|doy doy woo see-oo say hay','12+','wEEE wSSS wWWW wNN c555','Small winds always leaves you in one suit with honours, so all three patterns count. Your own winds add more.',2,'Small winds 6 + mixed one suit 3 + all pungs 3']];
+function hands(){$('hl').innerHTML=HANDS.filter(h=>h[5]==S.hf).map(([n,z,f,t,p,,m])=>`<article class="card"><div class="top"><div><h3>${n}</h3><span class="sub"><span class="zh">${z.split("|")[0]}</span> · ${z.split("|")[1]}</span></div><div class="faan"><b>${f}</b>faan</div></div><div class="hand">${H(t)}</div>${m?`<p><b>${m}</b></p>`:''}<p class="sub">${p}</p></article>`).join('');$('hn').hidden=S.hf!=2}
+seg('hf','hf',[[0,'Basic'],[2,'Combos'],[1,'Big hands']],hands);
 $('shape').innerHTML=[['d123','Set'],['c777','Set'],['b456','Set'],['zGGG','Set'],['wEE','Pair']].map(([g,l])=>`<span>${[...g.slice(1)].map(k=>T(g[0]+k)).join('')}<i>${l}</i></span>`).join('');
 $('sets').innerHTML=[['d456','Seung (chow)','surng. The English name, chow, rhymes with now','A run: three in a row, same suit. No wrapping from 9 to 1.'],['b777','Pung','poong, short oo as in book. Many English speakers rhyme it with sung','Three identical tiles.'],['c2222','Kong','like the end of Hong Kong','Four identical. Counts as one set, so draw a replacement.'],['zRR','Pair','','Two identical. Also called the eyes. You need exactly one.']].map(([t,n,snd,p])=>`<div class="card"><div class="hand"${n=='Kong'?' style="--w:27px"':''}>${H(t)}</div><h3>${n}</h3>${snd?`<p class="snd">Say: ${snd}</p>`:''}<p class="sub" style="margin-top:4px">${p}</p></div>`).join('');
 
@@ -345,7 +360,7 @@ $('sets').innerHTML=[['d456','Seung (chow)','surng. The English name, chow, rhym
 const SH=[['mix','Mix of sets',0],['chow','All runs',1],['pung','All pungs',3],['seven','Seven pairs',4]],SU=[['any','More than one suit',0],['half','One suit plus honours',3],['full','One suit only',7]],
 DR=[['0','None',0],['1','1 pung',1],['2','2 pungs',2],['s','Small dragons',5],['g','Great dragons',8]],
 WI=[['seat','Seat wind pung',1],['round','Round wind pung',1],['sw','Small winds',6]],
-EX=[['self','Self-draw',1],['hid','No claimed sets',1],['nof','No flowers or seasons',1],['own','Own flower',1],['owns','Own season',1],['allf','All 4 flowers',2],['alls','All 4 seasons',2],['last','Last tile of the wall',1],['repl','Won on a kong replacement',1],['rob','Robbed a kong',1]],
+EX=[['mo','Only 1s, 9s and honours, all pungs',1],['self','Self-draw',1],['hid','No claimed sets',1],['nof','No flowers or seasons',1],['own','Own flower',1],['owns','Own season',1],['allf','All 4 flowers',2],['alls','All 4 seasons',2],['last','Last tile of the wall',1],['repl','Won on a kong replacement',1],['rob','Robbed a kong',1]],
 LI=[['','None',0],['hon','All honours',10],['ends','All ends',10],['four','Four hidden pungs',10],['nine','Nine gates',10],['gw','Great winds',13],['orph','Thirteen orphans',13],['ak','All kongs',13]];
 const has=k=>S.on.includes(k),drop=(...k)=>S.on=S.on.filter(x=>!k.includes(x));
 let note='';
@@ -354,7 +369,8 @@ function fix(k){ /* k was just chosen: clear whatever cannot be true at the same
  if(k=='chow'||k=='seven'){S.drag='0';drop('seat','round','sw')}
  if(k=='seven')drop('hid','repl');
  if(k=='full'){S.drag='0';drop('seat','round','sw')}
- if(k=='any')drop('sw');
+ if(k=='any')drop('sw');if(['mix','chow','seven','full'].includes(k))drop('mo');
+ if(k=='mo'&&has(k)){S.shape='pung';if(S.suit=='full')S.suit='any'}
  if('12sg'.includes(k)||w){if(S.shape=='chow'||S.shape=='seven')S.shape='mix';if(S.suit=='full')S.suit='half'}
  if('12sg'.includes(k))drop('sw');
  if(k=='g'&&S.seat!=S.round&&has('seat')&&has('round'))drop('round');
