@@ -78,7 +78,7 @@ main{padding-top:10px}
   <div class="seg" id="mode" role="group" aria-label="What just happened"></div>
   <div id="m0" style="margin-top:12px">
    <ol class="steps">
-    <li><b>Draw one tile from the wall</b><span>You now hold 14. Skip this if you just claimed a chow or pung, or if you are the dealer on the very first turn.</span></li>
+    <li><b>Draw one tile from the wall</b><span>You now hold 14. Skip this if you just claimed a seung (chow) or pung, or if you are the dealer on the very first turn.</span></li>
     <li><b>Flower or season? Lay it face up</b><span>Draw a replacement from the back end of the wall. Repeat if you get another.</span></li>
     <li><b>Check for a win</b><span>Four sets and a pair, with enough faan for your table. Say "sik wu" (sick woo) and show your hand.</span></li>
     <li><b>Four of a kind? You may declare a kong</b><span>Lay it down, or add the fourth tile to a pung you already laid. Then draw a replacement from the back end.</span></li>
@@ -89,7 +89,7 @@ main{padding-top:10px}
   <div id="m1" hidden style="margin-top:16px">
    <span class="lab" id="l3">Who discarded it?</span><div class="seg" id="from" role="group" aria-labelledby="l3"></div>
    <div id="calls" style="margin-top:8px"></div>
-   <p class="sub" style="padding-top:14px;border-top:1px solid var(--line)"><b>Two people want it?</b> Win beats pung or kong, and pung or kong beats chow. Only the latest discard can be claimed, and only until the next player draws.</p>
+   <p class="sub" style="padding-top:14px;border-top:1px solid var(--line)"><b>Two people want it?</b> Win beats pung or kong, and pung or kong beats seung. Only the latest discard can be claimed, and only until the next player draws.</p>
   </div>
  </div>
 </div>
@@ -243,13 +243,13 @@ function play(){
  `<text x="170" y="142" style="font-size:17px">${WN[S.round]} round</text><text x="170" y="164">Play goes right</text>`;
  $('table').setAttribute('aria-label',`You are ${WN[S.seat]}. ${WN[at(1)]} is on your right and plays next, ${WN[at(2)]} is across, ${WN[at(3)]} is on your left.`);
  const n=W.indexOf(S.seat)+1;
- $('facts').innerHTML=[['After you',WN[at(1)]+', on your right'],['You can chow from',WN[at(3)]+', on your left'],['Winds that score for you',S.seat==S.round?WN[S.seat]+' (counts twice)':WN[S.seat]+' and '+WN[S.round]],['Your flower and season',`Number ${n}: ${FL[n-1][0]}, ${SE[n-1][0]}`]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('facts').innerHTML=[['After you',WN[at(1)]+', on your right'],['You can seung (chow) from',WN[at(3)]+', on your left'],['Winds that score for you',S.seat==S.round?WN[S.seat]+' (counts twice)':WN[S.seat]+' and '+WN[S.round]],['Your flower and season',`Number ${n}: ${FL[n-1][0]}, ${SE[n-1][0]}`]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  $('m0').hidden=S.mode!=0;$('m1').hidden=S.mode!=1;
  const L=S.from=='L';
  $('calls').innerHTML=[['Win','食糊','Say "sik wu"','sick woo','d234 b77 c55','It completes your four sets and a pair, with enough faan. Anyone can claim a winning tile, out of turn.',1],
  ['Kong','槓','Say "gong"','gong, like the instrument','c8888','You hold the other three hidden in your hand. Lay all four face up, draw a replacement from the back end of the wall, then discard.',1],
  ['Pung','碰','Say "pung"','poong, with a short oo as in book','b555','You hold two of the same tile. Lay all three face up, then discard. Do not draw.',1],
- ['Chow','上','Say "seung"','surng','d456',L?'You hold two tiles that make a run with it, in one suit. Lay all three face up, then discard. Do not draw.':'Not allowed here. You can only chow from the player on your left.',L]]
+ ['Seung (chow)','上','Say "seung"','surng','d456',L?'You hold two tiles that make a run with it, in one suit. Lay all three face up, then discard. Do not draw.':'Not allowed here. You can only seung from the player on your left.',L]]
  .map(([a,z,say,snd,h,p,ok])=>`<div class="call ${ok?'':'no'}"><div><h3>${a} <span class="zh">${z}</span></h3><span class="tag">${ok?say:'Not from this player'}</span>${ok?`<br><span class="snd">Sounds like: ${snd}</span>`:''}</div><div class="hand" style="--w:28px">${a=='Win'?'':H(h)}</div><p>${p}</p></div>`).join('')+
  `<div class="call"><div><h3>None of these</h3></div><p>${L?'It is your turn. Draw from the wall as normal.':'Wait. Claiming is always optional, and keeping your hand hidden can score more.'}</p></div>`;
 }
@@ -292,7 +292,7 @@ const HANDS=[['Chicken hand','雞糊|guy woo','0','d234 c777 b567 b123 d99','Any
 function hands(){$('hl').innerHTML=HANDS.filter(h=>h[5]==S.hf).map(([n,z,f,t,p])=>`<article class="card"><div class="top"><div><h3>${n}</h3><span class="sub"><span class="zh">${z.split("|")[0]}</span> · ${z.split("|")[1]}</span></div><div class="faan"><b>${f}</b>faan</div></div><div class="hand">${H(t)}</div><p class="sub">${p}</p></article>`).join('')}
 seg('hf','hf',[[0,'Start with these'],[1,'Big hands']],hands);
 $('shape').innerHTML=[['d123','Set'],['c777','Set'],['b456','Set'],['zGGG','Set'],['wEE','Pair']].map(([g,l])=>`<span>${[...g.slice(1)].map(k=>T(g[0]+k)).join('')}<i>${l}</i></span>`).join('');
-$('sets').innerHTML=[['d456','Chow (run)','rhymes with now','Three in a row, same suit. No wrapping from 9 to 1.'],['b777','Pung','poong, short oo as in book. Many English speakers rhyme it with sung','Three identical tiles.'],['c2222','Kong','like the end of Hong Kong','Four identical. Counts as one set, so draw a replacement.'],['zRR','Pair','','Two identical. Also called the eyes. You need exactly one.']].map(([t,n,snd,p])=>`<div class="card"><div class="hand"${n=='Kong'?' style="--w:27px"':''}>${H(t)}</div><h3>${n}</h3>${snd?`<p class="snd">Say: ${snd}</p>`:''}<p class="sub" style="margin-top:4px">${p}</p></div>`).join('');
+$('sets').innerHTML=[['d456','Seung (chow)','surng. The English name, chow, rhymes with now','A run: three in a row, same suit. No wrapping from 9 to 1.'],['b777','Pung','poong, short oo as in book. Many English speakers rhyme it with sung','Three identical tiles.'],['c2222','Kong','like the end of Hong Kong','Four identical. Counts as one set, so draw a replacement.'],['zRR','Pair','','Two identical. Also called the eyes. You need exactly one.']].map(([t,n,snd,p])=>`<div class="card"><div class="hand"${n=='Kong'?' style="--w:27px"':''}>${H(t)}</div><h3>${n}</h3>${snd?`<p class="snd">Say: ${snd}</p>`:''}<p class="sub" style="margin-top:4px">${p}</p></div>`).join('');
 
 /* ---------- score ---------- */
 const SH=[['mix','Mix of sets',0],['chow','All runs',1],['pung','All pungs',3],['seven','Seven pairs',4]],SU=[['any','More than one suit',0],['half','One suit plus honours',3],['full','One suit only',7]],
@@ -336,7 +336,7 @@ $('tot').onclick=e=>{if(e.target.id=='clr'){Object.assign(S,{shape:'mix',suit:'a
 seg('min','min',[[0,'0'],[1,'1'],[3,'3']],score);seg('cap','cap',[[8,'8'],[10,'10'],[13,'13']],score);seg('spice','spice',[[1,'Half spicy'],[0,'Full spicy']],score);
 
 /* ---------- setup ---------- */
-$('words').innerHTML=[['Chow','','rhymes with now','The English word for claiming a run. In Hong Kong, players say seung.'],['Seung','上','surng','Chow. Claiming a run from the player on your left.'],['Pung','碰','poong, short oo as in book','Claiming a third matching tile from anyone.'],['Gong','槓','gong, like the instrument','Kong. Four of a kind.'],['Sik wu','食糊','sick woo','I win.'],['Ji mo','自摸','jee maw','Self-draw. Winning on a tile you drew yourself.'],['Faan','番','fahn','The scoring unit. More faan means a bigger payment.'],['Fa','花','fah','Flower. You lay it down and draw again.'],['Jong','莊','jawng','The dealer, who sits East.']].map(([a,z,snd,p])=>`<div><dt>${a}<span class="zh">${z}</span></dt><dd><b>Say: ${snd}</b><br>${p}</dd></div>`).join('');
+$('words').innerHTML=[['Seung','上','surng','Claiming a run from the player on your left. Called chow in English, which rhymes with now.'],['Pung','碰','poong, short oo as in book','Claiming a third matching tile from anyone.'],['Gong','槓','gong, like the instrument','Kong. Four of a kind.'],['Sik wu','食糊','sick woo','I win.'],['Ji mo','自摸','jee maw','Self-draw. Winning on a tile you drew yourself.'],['Faan','番','fahn','The scoring unit. More faan means a bigger payment.'],['Fa','花','fah','Flower. You lay it down and draw again.'],['Jong','莊','jawng','The dealer, who sits East.']].map(([a,z,snd,p])=>`<div><dt>${a}<span class="zh">${z}</span></dt><dd><b>Say: ${snd}</b><br>${p}</dd></div>`).join('');
 
 /* ---------- navigation ---------- */
 const TABS=['play','tiles','hands','score','setup'];let first=true;
