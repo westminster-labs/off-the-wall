@@ -39,9 +39,9 @@ main{padding-top:10px}
 <header><div class="wrap"><svg class="t" style="--w:24px" viewBox="0 0 60 82" aria-hidden="true"><use href="#zR"/></svg><h1>Mahjong table companion</h1><span class="sub"><i>Hong Kong </i>rules</span></div></header>
 <nav aria-label="Main">
 <a href="#play"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg>Play</a>
+<a href="#score"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>Score</a>
 <a href="#tiles"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="7" height="9" rx="1.5"/><rect x="13" y="3" width="7" height="9" rx="1.5"/><path d="M4 16h16M4 20h10"/></svg>Tiles</a>
 <a href="#hands"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="5" height="10" rx="1"/><rect x="9.5" y="7" width="5" height="10" rx="1"/><rect x="16" y="7" width="5" height="10" rx="1"/></svg>Hands</a>
-<a href="#score"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>Score</a>
 <a href="#setup"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Setup</a>
 </nav>
 <main class="wrap">
@@ -142,35 +142,29 @@ dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));b
 .pay{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.pay th,.pay td{padding:7px 6px;text-align:right;border-top:1px solid var(--line)}.pay th{font-size:14px;color:var(--sub);border:0;vertical-align:bottom}.pay :first-child{text-align:left}.pay .cur{background:var(--soft);font-weight:700}
 </style>
 <style>
-.pl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}@media(min-width:760px){.pl{grid-template-columns:repeat(4,1fr)}}
-.pl .card{padding:8px 14px 12px}.pl input{width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;border-radius:0}.pl input::placeholder{color:var(--sub);opacity:1}
-.pl b{display:block;font-size:32px;line-height:1.2;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}.pl .lead b{color:var(--red)}
-.en>.lab{margin-top:18px}.en>.lab:first-of-type{margin-top:14px}.num{display:flex;gap:8px}.num button{width:56px;min-height:56px;border-radius:12px;background:var(--track);font-size:26px;font-weight:600}.num input{flex:1;width:100%;min-height:56px;text-align:center;font:700 28px "Plus Jakarta Sans",system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;appearance:textfield;-moz-appearance:textfield}.num input::-webkit-inner-spin-button{display:none}
-.res{margin-top:18px;min-height:48px}.btn:disabled{background:var(--track);color:var(--sub);cursor:default}.btn.alt,.ghost{background:none;border:1px solid var(--line);color:inherit;min-height:46px;border-radius:12px;font-weight:600;padding:0 14px}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:620px){.pl{grid-template-columns:repeat(4,1fr)}}
+.pl>div{padding:4px 14px 10px;background:var(--bg);border-radius:12px}.pl input{width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;border-radius:0}.pl input::placeholder{color:var(--sub);opacity:1}
+.pl b{display:block;font-size:32px;line-height:1.2;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}.pl .lead b{color:var(--red)}
+.en .lab{margin-top:16px}.fl{display:flex;justify-content:space-between;align-items:end}.fl button{min-height:44px;font-weight:600;font-size:15px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#form{padding-bottom:0}.ft{position:sticky;bottom:0;background:var(--card);display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:14px 0 calc(16px + env(safe-area-inset-bottom,0px));margin-top:4px}.ft p{grid-column:1/-1;min-height:48px;align-self:center}.ft .btn{margin:0;min-height:50px}
+#fab{position:fixed;z-index:4;right:max(16px,calc(50vw - 524px));bottom:calc(84px + env(safe-area-inset-bottom,0px));min-height:56px;padding:0 22px 0 16px;border-radius:999px;background:var(--go);color:#fff;font-weight:700;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.3)}#fab svg{width:24px;height:24px;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}#v0{padding-bottom:72px}@media(min-width:860px){#tgrid{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+#toast{position:fixed;z-index:6;left:50%;bottom:calc(156px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;border:1px solid #555;border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;width:max-content;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
+.num{display:flex;gap:8px}.num button{width:56px;min-height:56px;border-radius:12px;background:var(--track);font-size:26px;font-weight:600}.num input{flex:1;width:100%;min-height:56px;text-align:center;font:700 28px "Plus Jakarta Sans",system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;appearance:textfield;-moz-appearance:textfield}.num input::-webkit-inner-spin-button{display:none}
+.btn:disabled{background:var(--track);color:var(--sub);cursor:default}.btn.alt,.ghost{background:none;border:1px solid var(--line);color:inherit;min-height:46px;border-radius:12px;font-weight:600;padding:0 14px}
 .ghost.ed{color:var(--blue);background:var(--bsoft);border-color:var(--blue)}.ghost.del{color:var(--red);background:var(--soft);border-color:var(--red)}.ghost.sure{background:var(--fill);border-color:var(--fill);color:#fff}.log{list-style:none;padding:0;margin-top:10px}.log li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}.log p{overflow-wrap:anywhere}.log .ghost{font-size:14px}.log .d{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}.log .d small{display:block;font-size:13px}.log .on{background:var(--bsoft);margin-inline:-10px;padding-inline:10px;border-radius:12px}.log .bt{display:flex;gap:6px}.log .bt .ghost{padding:0 11px}.rd{background:var(--track);border-radius:12px;padding:12px;margin-top:16px}.rd h4{margin:0 0 6px;font-size:16px}.rd .d{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}.rd .d b{display:block;color:var(--ink);font-size:16px}.rd .d span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.log .d span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.log .d b{display:block;color:var(--ink);font-size:16px}
 .col{display:grid;gap:16px}.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
 <section id="score" hidden>
 <div class="seg" id="sv" role="group" aria-label="Score view" style="max-width:460px;margin-bottom:20px"></div>
 <div id="v0">
-<h2>Score tracker</h2>
-<p class="sub" style="margin:8px 0 16px">Name the players, then record each hand. Scores are saved on this device.</p>
-<div class="pl" id="pl"></div>
-<div class="two">
- <div class="card en" id="form"><h3 id="eh">Record a hand</h3>
-  <span class="lab" id="l10">Round</span><div class="seg" id="tr" role="group" aria-labelledby="l10"></div>
-  <span class="lab" id="l7" style="margin-top:18px">Who won?</span><div class="opts" id="tw" role="group" aria-labelledby="l7"></div>
-  <div id="tww"><span class="lab" id="l8" style="margin-top:18px">How?</span><div class="seg" id="how" role="group" aria-labelledby="l8"></div>
-  <div id="tdw"><span class="lab" id="l9" style="margin-top:18px">Who discarded it?</span><div class="opts" id="td" role="group" aria-labelledby="l9"></div></div>
-  <label class="lab" for="tf" style="margin-top:18px">Faan (say "fahn")</label>
-  <div class="num"><button id="tm" aria-label="One less faan">&minus;</button><input id="tf" type="number" inputmode="numeric" min="0" max="99"><button id="tp" aria-label="One more faan">+</button></div></div>
-  <p class="res" id="res" aria-live="polite"></p>
-  <button class="btn" id="rec" style="margin-top:8px">Record hand</button>
-  <button class="btn alt" id="can" style="margin-top:10px" hidden>Cancel changes</button>
-  <button class="btn alt" id="help" style="margin-top:10px">Help me count the faan</button>
+<div class="two" id="tgrid">
+ <div class="card"><h2>Score tracker</h2>
+  <p class="sub" style="margin:6px 0 14px">Tap a name to change it. Scores are saved on this device.</p>
+  <div class="pl" id="pl"></div>
+  <div id="log"></div><div class="acts" id="acts"></div>
  </div>
- <div class="col" id="tcol"><div class="card"><h3>Game log</h3><p class="sub" style="font-size:15px">Newest first. Tap Edit to fix a hand, and every total updates.</p><div id="log"></div><div class="acts" id="acts"></div></div></div>
 </div>
+<button id="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Record hand</button>
 </div>
 <div id="v1">
 <h2>Add up a winning hand</h2>
@@ -224,6 +218,17 @@ dialog{border:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));b
 </section>
 </main>
 <dialog id="dlg" aria-labelledby="dn"><div id="db"></div><button class="btn" id="dc">Close</button></dialog>
+<dialog id="form" class="en" aria-labelledby="eh">
+ <h2 id="eh" tabindex="-1" autofocus style="font-size:24px;outline:0">Record a hand</h2>
+ <span class="lab" id="l10">Round</span><div class="seg" id="tr" role="group" aria-labelledby="l10"></div>
+ <span class="lab" id="l7">Who won?</span><div class="opts" id="tw" role="group" aria-labelledby="l7"></div>
+ <div id="tww"><span class="lab" id="l8">How?</span><div class="seg" id="how" role="group" aria-labelledby="l8"></div>
+  <div id="tdw"><span class="lab" id="l9">Who discarded it?</span><div class="opts" id="td" role="group" aria-labelledby="l9"></div></div>
+  <div class="fl"><label class="lab" for="tf">Faan (say "fahn")</label><button id="help">Help me count</button></div>
+  <div class="num"><button id="tm" aria-label="One less faan">&minus;</button><input id="tf" type="number" inputmode="numeric" min="0" max="99"><button id="tp" aria-label="One more faan">+</button></div></div>
+ <div class="ft"><p id="res" aria-live="polite"></p><button class="btn alt" id="can">Cancel</button><button class="btn" id="rec">Record hand</button></div>
+</dialog>
+<div id="toast" role="status"></div>
 <script>
 {
 const $=i=>document.getElementById(i),R='#c2302a',G='#1b7a4b',B='#24478f',K='#222';
@@ -302,7 +307,7 @@ function info(c){const s=c[0],k=c[1],n=+k;let zh,ro,p;
  if('fs'.includes(s)){const a=(s=='f'?FL:SE)[n-1];zh=a[1];ro=a[2];p=`A bonus tile. Lay it face up and draw a replacement. It scores 1 faan for ${WN[W[n-1]]}, whose number is ${n}. Artwork varies between sets, so go by the number. There is only 1 in the set.`}
  $('db').innerHTML=`<div class="dt" style="--w:84px">${T(c)}<div><h2 id="dn" style="font-size:25px">${name(c)}</h2><p><span class="zh" style="font-size:21px">${zh}</span> <br><span class="sub">Sounds like: ${ro}</span></p></div></div><p style="margin-top:16px">${p}</p>`;$('dlg').showModal()}
 $('all').onclick=e=>{const b=e.target.closest('button');if(b)info(b.dataset.c)};
-$('dc').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+$('dc').onclick=()=>$('dlg').close();for(const d of[$('dlg'),$('form')])d.onclick=e=>{const b=d.getBoundingClientRect();if(e.target==d&&(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right))d.close()};
 
 /* ---------- hands ---------- */
 const HANDS=[['Chicken hand','雞糊|guy woo','0','d234 c777 b567 b123 d99','Any four sets and a pair with no pattern. It only wins if your table has no minimum.',0],
@@ -366,13 +371,13 @@ function score(){
 }
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{g,k}=b.dataset;note='';if(g=='on'){has(k)?drop(k):S.on.push(k)}else S[g]=k;if(g!='lim')fix(k);save();score()};
 $('tot').onclick=e=>{if(e.target.id=='clr'){Object.assign(S,{shape:'mix',suit:'any',drag:'0',on:[],lim:''});note='';save();score()}
- if(e.target.id=='use'){S.tf=Math.min(total(),S.cap);S.how=has('self')?1:0;S.sv=0;save();dHow();dSv();view();score();scrollTo(0,0)}};
+ if(e.target.id=='use'){S.tf=Math.min(total(),S.cap);S.how=has('self')?1:0;S.sv=0;save();dHow();dSv();view();score();scrollTo(0,0);open()}};
 seg('min','min',[[0,'0'],[1,'1'],[3,'3']],score);seg('cap','cap',[[8,'8'],[10,'10'],[13,'13']],score);seg('spice','spice',[[1,'Half spicy'],[0,'Full spicy']],score);
 
 /* ---------- score tracker ---------- */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nm=i=>S.names[i].trim()||'Player '+(i+1),sg=n=>(n>0?'+':n<0?'\u2212':'')+Math.abs(n).toLocaleString('en');
-function view(){$('v0').hidden=S.sv!=0;$('v1').hidden=S.sv!=1;(S.sv?$('cgrid'):$('tcol')).append($('tset'))}
-$('pl').innerHTML=[0,1,2,3].map(i=>`<div class="card" id="p${i}"><input id="n${i}" maxlength="14" autocomplete="off" placeholder="Player ${i+1}" aria-label="Name of player ${i+1}" value="${esc(S.names[i])}"><b></b></div>`).join('');
+function view(){$('v0').hidden=S.sv!=0;$('v1').hidden=S.sv!=1;(S.sv?$('cgrid'):$('tgrid')).append($('tset'))}
+$('pl').innerHTML=[0,1,2,3].map(i=>`<div id="p${i}"><input id="n${i}" maxlength="14" autocomplete="off" placeholder="Player ${i+1}" aria-label="Name of player ${i+1}" value="${esc(S.names[i])}"><b></b></div>`).join('');
 $('pl').oninput=e=>{S.names[+e.target.id[1]]=e.target.value;save();track()};
 const rules=()=>S.log[S.ed]?.r||[S.min,S.cap,S.spice]; /* an edited hand keeps the table rules it was played under */
 function deal(){const[mn,cp,sp]=rules(); /* points each player gains or loses, or a message if the hand is not ready */
@@ -388,13 +393,13 @@ function track(){
  const chip=(g,i,on)=>`<button id="${g}${i}" data-i="${i}" aria-pressed="${on}">${esc(nm(i))}</button>`;
  $('tw').innerHTML=[0,1,2,3].map(i=>chip('w',i,S.tw==i)).join('')+`<button id="w-2" data-i="-2" aria-pressed="${S.tw==-2}">No winner</button>`;
  $('td').innerHTML=[0,1,2,3].filter(i=>i!=S.tw).map(i=>chip('k',i,S.td==i)).join('');
- $('tdw').hidden=!!S.how;$('tww').hidden=$('help').hidden=S.tw==-2;const ed=S.ed>=0;$('eh').textContent=ed?`Editing hand ${S.ed+1}`:'Record a hand';$('rec').textContent=ed?'Save changes':'Record hand';$('can').hidden=!ed;if(el!='tf')$('tf').value=S.tf;
+ $('tdw').hidden=!!S.how;$('tww').hidden=S.tw==-2;const ed=S.ed>=0;$('eh').textContent=ed?`Editing hand ${S.ed+1}`:'Record a hand';$('rec').textContent=ed?'Save changes':'Record hand';if(el!='tf')$('tf').value=S.tf;
  const d=deal(),ok=Array.isArray(d);$('rec').disabled=!ok;
  $('res').innerHTML=!ok?d:S.tw==-2?'The wall ran out. Nobody pays.':(S.how?`Each of the other three pays <b>${esc(nm(S.tw))} ${sg(-d.find(x=>x<0)).slice(1)}</b>, for ${sg(d[S.tw]).slice(1)} in total.`:`${esc(nm(S.td))} pays <b>${esc(nm(S.tw))} ${sg(d[S.tw]).slice(1)}</b>.`)+(S.tf>rules()[1]?` Counted as ${rules()[1]}, your table's limit.`:'');
  const run=[0,0,0,0],gs=[],row=(d,t)=>`<div class="d">${d.map((v,j)=>`<span>${esc(nm(j))}<b>${sg(v)}</b>${t?`<small>total ${sg(t[j])}</small>`:''}</span>`).join('')}</div>`;
  S.log.forEach((h,i)=>{const q=h.q||'E';h.d.forEach((v,j)=>run[j]+=v);let g=gs.at(-1);if(g?.q!=q)gs.push(g={q,d:[0,0,0,0],l:[]});h.d.forEach((v,j)=>g.d[j]+=v);
   g.l.push(`<li class="${S.ed==i?'on':''}"><p><b>${i+1}. ${h.w<0?'No winner</b>, the wall ran out':esc(nm(h.w))+`</b> won with ${h.f} faan${h.by<0?' by self-draw':', from '+esc(nm(h.by))}`}</p><div class="bt"><button class="ghost ed" id="e${i}" data-e="${i}" aria-label="Edit hand ${i+1}">Edit</button><button class="ghost ${wipe=='x'+i?'sure':'del'}" id="x${i}" data-x="${i}" aria-label="Delete hand ${i+1}">${wipe=='x'+i?'Tap again':'Delete'}</button></div>${row(h.d,run)}</li>`)});
- $('log').innerHTML=gs.length?gs.reverse().map(g=>`<div class="rd"><h4>${WN[g.q]} round <span class="sub" style="font-weight:500">· ${g.l.length} hand${g.l.length>1?'s':''}</span></h4>${row(g.d)}</div><ol class="log" style="margin:0">${g.l.reverse().join('')}</ol>`).join(''):'<p class="sub" style="margin-top:12px">No hands yet. The first one you record will show here.</p>';
+ $('log').innerHTML=gs.length?gs.reverse().map(g=>`<div class="rd"><h4>${WN[g.q]} round <span class="sub" style="font-weight:500">· ${g.l.length} hand${g.l.length>1?'s':''}</span></h4>${row(g.d)}</div><ol class="log" style="margin:0">${g.l.reverse().join('')}</ol>`).join(''):'<p class="sub" style="margin-top:12px">No hands yet. Tap Record hand after the first one, and it will show here.</p>';
  $('acts').innerHTML=S.log.length?`<button class="ghost ${wipe=='new'?'sure':'del'}" id="new">${wipe=='new'?'Tap again to clear all scores':'Start a new game'}</button>`:'';
  if(el&&/^([wkxe]-?\d+|new)$/.test(el))$(el)?.focus();
 }
@@ -404,16 +409,20 @@ $('td').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.td=+b.data
 const setF=v=>{S.tf=Math.max(0,Math.min(99,Math.floor(+v)||0));save();score()};
 $('tm').onclick=()=>setF(S.tf-1);$('tp').onclick=()=>setF(S.tf+1);$('tf').oninput=e=>setF(e.target.value);$('tf').onfocus=e=>e.target.select();$('tf').onblur=e=>e.target.value=S.tf;
 const reset=()=>{S.ed=S.tw=S.td=-1;S.how=0;S.tf=Math.max(S.min,1);S.tr=S.round;save();dHow();dTr();score()};
+let keep=false,tt; /* keep: the form closed to count faan and will reopen */
+const open=()=>{keep=false;$('form').showModal();$('form').scrollTop=0},toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2500)};
+$('fab').onclick=()=>{if(S.ed>=0)reset();open()};
+$('form').onclose=()=>{if(!keep&&S.ed>=0)reset()}; /* closing drops an edit, but keeps a new hand half filled in */
 $('rec').onclick=()=>{const d=deal();if(!Array.isArray(d))return;const no=S.tw==-2,h={q:S.tr,w:S.tw,by:no||S.how?-1:S.td,f:no?0:S.tf,d,r:rules()},i=S.ed;
- S.log=i<0?[...S.log,h]:S.log.map((x,j)=>j==i?h:x);reset();if(i>=0){$('e'+i).focus({preventScroll:true});$('e'+i).scrollIntoView({block:'center'})}};
-$('can').onclick=()=>{const i=S.ed;reset();$('e'+i)?.focus({preventScroll:true});$('e'+i)?.scrollIntoView({block:'center'})};
+ S.log=i<0?[...S.log,h]:S.log.map((x,j)=>j==i?h:x);reset();$('form').close();toast(i<0?`Hand ${S.log.length} recorded`:`Hand ${i+1} updated`);if(i<0)scrollTo({top:0})};
+$('can').onclick=()=>{reset();$('form').close()};
 $('log').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.e){const h=S.log[S.ed=+b.dataset.e];S.tr=h.q||'E';S.tw=h.w;S.how=h.w>=0&&h.by<0?1:0;S.td=h.by;S.tf=h.w<0?Math.max(S.min,1):h.f;save();dHow();dTr();score();$('form').scrollIntoView({block:'start'});return}
+ if(b.dataset.e){const h=S.log[S.ed=+b.dataset.e];S.tr=h.q||'E';S.tw=h.w;S.how=h.w>=0&&h.by<0?1:0;S.td=h.by;S.tf=h.w<0?Math.max(S.min,1):h.f;save();dHow();dTr();score();open();return}
  if(arm(b.id)){const i=+b.dataset.x,was=S.ed;S.log=S.log.filter((_,j)=>j!=i);if(was==i)return reset();if(was>i)S.ed--;save();score()}};
 $('acts').onclick=e=>{if(e.target.id=='new'&&arm('new')){S.log=[];reset()}};
-$('help').onclick=()=>{S.sv=1;save();dSv();view();score();scrollTo(0,0)};
-if(S.ed>=S.log.length)S.ed=-1;if(S.ed<0)S.tr=S.round;
-const dTr=seg('tr','tr',winds,()=>{if(S.ed<0){S.round=S.tr;save();dRound();play();score()}}),dHow=seg('how','how',[[0,'On a discard'],[1,'Self-draw']],track),dSv=seg('sv','sv',[[0,'Track scores'],[1,'Count a hand']],()=>{view();score()});view();
+$('help').onclick=()=>{keep=true;$('form').close();S.sv=1;save();dSv();view();score();scrollTo(0,0)};
+if(S.ed>=0)S.ed=S.tw=S.td=-1;S.tr=S.round;
+const dTr=seg('tr','tr',winds,()=>{if(S.ed<0){S.round=S.tr;save();dRound();play();score()}}),dHow=seg('how','how',[[0,'On a discard'],[1,'Self-draw']],track),dSv=seg('sv','sv',[[0,'Track scores'],[1,'Count a hand']],()=>{if(!S.sv&&S.ed>=0)reset();view();score()});view();
 
 /* ---------- setup ---------- */
 $('words').innerHTML=[['Seung','上','surng','Claiming a run from the player on your left. Called chow in English, which rhymes with now.'],['Pung','碰','poong, short oo as in book','Claiming a third matching tile from anyone.'],['Gong','槓','gong, like the instrument','Kong. Four of a kind.'],['Sik wu','食糊','sick woo','I win.'],['Ji mo','自摸','jee maw','Self-draw. Winning on a tile you drew yourself.'],['Faan','番','fahn','The scoring unit. More faan means a bigger payment.'],['Fa','花','fah','Flower. You lay it down and draw again.'],['Jong','莊','jawng','The dealer, who sits East.']].map(([a,z,snd,p])=>`<div><dt>${a}<span class="zh">${z}</span></dt><dd><b>Say: ${snd}</b><br>${p}</dd></div>`).join('');
