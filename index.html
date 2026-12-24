@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Off the Wall mahjong</title>
-<meta name="claude:search" content="Off the Wall is a beginner's reference app to keep open while playing Hong Kong style mahjong. Pick your seat to see turn order and who you can claim from, look up every tile, browse winning hands with example tiles, add up faan, keep a running score for four players, open a one-screen game summary, and follow setup steps. White cards, mint panels, a light and dark switch and drawn mahjong tiles. Also: mahjong cheat sheet, mahjong rules, faan calculator.">
+<meta name="claude:search" content="Off the Wall is a beginner's reference app to keep open while playing Hong Kong style mahjong. Pick your seat to see turn order and who you can claim from, look up every tile, browse winning hands with example tiles, add up faan, keep a running score for four players, settle up in dollars, open a one-screen game summary, and follow setup steps. White cards, mint panels, a light and dark switch and drawn mahjong tiles. Also: mahjong cheat sheet, mahjong rules, faan calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d3f0e3">
 <meta name="description" content="A beginner's companion for Hong Kong style mahjong: tiles, turns, hands and scoring.">
@@ -166,6 +166,8 @@ dialog{overscroll-behavior:contain;border:0;padding:0 20px calc(24px + env(safe-
 .sw{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--card)}.sw.r{background:var(--edit)}.sw.l{background:var(--fill)}.sw>i{position:absolute;inset:0 auto 0 0;padding:0 18px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;visibility:hidden}.sw>i+i{inset:0 0 0 auto}.sw.r>i:first-child,.sw.l>i+i{visibility:visible}
 .sw .tr{position:relative;background:var(--card);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;transition:transform .2s}.sw .tr.drag{transition:none}.sw .tr button{min-height:50px;padding:0;text-align:left;font-weight:700;line-height:1.2}
 .hint{font-size:14px;color:var(--sub);padding-top:10px}
+.lc{display:grid;gap:16px}.own{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;font-weight:600;font-size:15px}.own>span{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding-left:14px;width:130px}.own input{width:100%;min-height:48px;border:0;background:none;color:inherit;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;border-radius:12px}
+.mo .opts{gap:5px}.mo .opts button{padding:6px 11px}.mo h4{margin:18px 0 0;font-size:16px}.net,.owe{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}.net{display:grid;gap:0 24px}@media(min-width:560px){.net{grid-template-columns:1fr 1fr}}.net li,.owe li{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}.net span,.owe span{overflow-wrap:anywhere}.owe li{min-height:52px}.owe li>b{white-space:nowrap;font-size:20px;color:var(--pos)}
 #tset summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;justify-content:space-between;min-height:28px}#tset summary::-webkit-details-marker{display:none}#tset summary::after{content:"Change";color:var(--blue);font-weight:600;font-size:15px}#tset[open] summary::after{content:"Hide"}#tset summary p{order:1;width:100%;font-size:15px;color:var(--sub)}
 #nd input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;padding:0 14px}#nd .lab{margin-top:14px}
 #toast button{color:#a5ecd0;font-weight:700;margin-left:14px;min-height:32px;padding:0 4px}#toast.on{pointer-events:auto}.ft.ed{grid-template-columns:1fr 2fr}
@@ -175,9 +177,15 @@ dialog{overscroll-behavior:contain;border:0;padding:0 20px calc(24px + env(safe-
 <div class="seg" id="sv" role="group" aria-label="Score view" style="max-width:460px;margin-bottom:20px"></div>
 <div id="v0">
 <div class="two" id="tgrid">
- <div class="card tc"><div class="sh"><h2 style="font-size:22px">Scores</h2><span class="sa"><button id="ren">Edit names</button><button id="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8M5 12v7.5h14V12"/></svg>Share</button></span></div>
+ <div class="lc"><div class="card tc"><div class="sh"><h2 style="font-size:22px">Scores</h2><span class="sa"><button id="ren">Edit names</button><button id="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8M5 12v7.5h14V12"/></svg>Share</button></span></div>
   <div id="log"></div><p class="hint" id="hint">Swipe a hand right to edit or left to delete. Tapping it also opens the edit form.</p><div class="acts" id="acts"></div>
  </div>
+ <div class="card mo"><h3>Money</h3>
+  <p class="sub" id="ml" style="font-size:15px">Playing for money? Choose what one point is worth.</p>
+  <div class="opts" id="rate" role="group" aria-labelledby="ml"></div>
+  <label class="own" for="mr">Or enter your own <span><span aria-hidden="true">$</span><input id="mr" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="7"></span></label>
+  <div id="mon" aria-live="polite"></div>
+ </div></div>
 </div>
 <button id="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Record hand</button>
 </div>
@@ -298,7 +306,7 @@ const T=c=>`<svg class="t" viewBox="0 0 60 82" role="img" aria-label="${name(c)}
 const H=s=>s.split(' ').map(g=>`<span>${[...g.slice(1)].map(k=>T(g[0]+k)).join('')}</span>`).join('');
 
 /* ---------- state ---------- */
-const D={seat:'E',round:'E',mode:0,from:'L',hf:0,min:3,cap:13,spice:1,shape:'mix',suit:'any',drag:'0',on:[],lim:'',sv:0,names:['','','',''],log:[],tw:-1,td:-1,how:0,tf:3,tr:'',ed:-1};
+const D={seat:'E',round:'E',mode:0,from:'L',hf:0,min:3,cap:13,spice:1,shape:'mix',suit:'any',drag:'0',on:[],lim:'',sv:0,names:['','','',''],log:[],tw:-1,td:-1,how:0,tf:3,tr:'',ed:-1,rate:0};
 let S={...D};try{S={...D,...JSON.parse(localStorage.getItem('mahjong-companion')||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem('mahjong-companion',JSON.stringify(S))}catch{}};
 const seg=(id,key,list,cb)=>{const el=$(id),d=()=>el.innerHTML=list.map(([v,l],i)=>`<button id="${id}-${i}" aria-pressed="${S[key]==v}">${l}</button>`).join('');d();
@@ -458,6 +466,23 @@ function deal(){const[mn,cp,sp]=rules(); /* points each player gains or loses, o
  if(S.how&&S.tf<1)return'A self-draw is worth at least 1 faan.';
  const p=pts(Math.min(S.tf,cp),sp),d=[0,0,0,0];
  if(S.how)d.forEach((_,i)=>d[i]=i==S.tw?p*1.5:-p/2);else{d[S.tw]=p;d[S.td]=-p}return d}
+/* ---------- money: rate is in whole cents per point, so sums stay exact ---------- */
+const usd=c=>'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function settle(net){ /* the biggest loser pays the biggest winner until everyone is even: three payments at most */
+ const n=[...net],out=[];for(;;){const a=n.indexOf(Math.min(...n)),b=n.indexOf(Math.max(...n)),v=Math.min(-n[a],n[b]);if(v<=0)return out;n[a]+=v;n[b]-=v;out.push([a,b,v])}}
+function money(sum){
+ const R=S.rate,rates=[[0,'Off'],[10,'10¢'],[25,'25¢'],[50,'50¢'],[100,'$1']];
+ $('rate').innerHTML=rates.map(([v,l])=>`<button id="m${v}" data-v="${v}" aria-pressed="${R==v}">${l}</button>`).join('');
+ if(document.activeElement!=$('mr'))$('mr').value=R?(R/100).toFixed(2):'';
+ if(!R){$('mon').innerHTML='';return}
+ const net=sum.map(v=>v*R),pay=settle(net),lo=Math.max(S.min,1);
+ $('mon').innerHTML=`<p class="sub" style="font-size:15px;margin-top:12px">At ${usd(R)} a point, throwing a ${lo} faan winning tile costs ${usd(pts(lo)*R)}. A ${S.cap} faan limit hand costs ${usd(pts(S.cap)*R)}.</p>`+
+ (S.log.length?`<h4>Who pays whom</h4>${pay.length?`<ul class="owe">${pay.map(([a,b,v])=>`<li><span><b>${esc(nm(a))}</b> pays <b>${esc(nm(b))}</b></span><b>${usd(v)}</b></li>`).join('')}</ul>`:'<p class="sub" style="padding-top:6px">Everyone is even, so nobody pays.</p>'}
+ <h4>Won or lost</h4><ul class="net">${net.map((v,i)=>`<li><span>${esc(nm(i))}</span><b class="${v>0?'up':v?'':'z'}">${v>0?'+':v<0?'\u2212':''}${usd(v)}</b></li>`).join('')}</ul>`:'<p class="sub" style="padding-top:10px">Record a hand and the payments will show here.</p>')}
+const setR=c=>{S.rate=c;save();track()};
+$('rate').onclick=e=>{const b=e.target.closest('button');if(b)setR(+b.dataset.v)};
+$('mr').oninput=e=>{const v=parseFloat(e.target.value.replace(',','.').replace(/[^\d.]/g,''));setR(Math.min(100000,Math.round((v||0)*100)))};
+$('mr').onblur=()=>setTimeout(track);$('mr').onfocus=e=>e.target.select();
 let wipe='',wt;
 function track(){
  const el=document.activeElement?.id,sum=[0,1,2,3].map(i=>S.log.reduce((a,h)=>a+h.d[i],0)),top=Math.max(...sum);
@@ -474,9 +499,9 @@ function track(){
  $('log').setAttribute('role','table');$('log').setAttribute('aria-label','Points won or lost in each hand');
  $('log').innerHTML=`<div class="tr hd ${Math.max(...sum.map(Math.abs))>9999?'big':''}" role="row"><span role="columnheader"><small>Hand</small><small>Total</small></span>${sum.map((v,i)=>`<span role="columnheader"><button id="h${i}" data-n="${i}" aria-label="${esc(nm(i))}, total ${sg(v)}. Change name"><i>${esc(nm(i))}</i><b class="${top>0&&v==top?'up':''}">${sg(v)}</b></button></span>`).join('')}</div>`+
   (gs.length?gs.reverse().map(g=>`<div class="tr rd" role="row"><span role="rowheader">${WN[g.q]}</span>${cells(g.d)}</div>${g.l.reverse().join('')}`).join(''):'<p class="sub" style="padding:18px 16px 6px">No hands yet. Tap Record hand after the first one, and it will show here.</p>');
- $('hint').hidden=$('shr').hidden=!S.log.length;
+ $('hint').hidden=$('shr').hidden=!S.log.length;money(sum);
  $('acts').innerHTML=S.log.length?`<button class="ghost ${wipe=='new'?'sure':'del'}" id="new">${wipe=='new'?'Tap again to clear all scores':'Start a new game'}</button>`:'';
- if(el&&/^([wkeh]-?\d+|new)$/.test(el))$(el)?.focus();
+ if(el&&/^([wkehm]-?\d+|new)$/.test(el))$(el)?.focus();
 }
 const arm=k=>{if(wipe==k){wipe='';return true}wipe=k;clearTimeout(wt);wt=setTimeout(()=>{wipe='';track()},3000);track();return false};
 $('tw').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tw=+b.dataset.i;if(S.td==S.tw)S.td=-1;save();track()};
